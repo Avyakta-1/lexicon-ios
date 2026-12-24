@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-etl-check:
+    name: Validate ETL Script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax & shell script syntax
+        run: |
+          python3 -m py_compile DataPipeline/build_lexicon_db.py
+          bash -n DataPipeline/download_sources.sh
+
+  privacy-audit:
+    name: Offline & Privacy Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify zero network or tracking APIs in app source
+        run: |
+          if grep -rnE "URLSession|WKWebView|SFSafariViewController|AdSupport|AppTrackingTransparency|Firebase|Analytics" Lexicon; then
+            echo "::error::Forbidden network or tracking API detected in Lexicon/."
+            exit 1
+          fi
+          echo "OK: Zero network, webview, ad, or tracking APIs found."
+
+  ios-build-and-test:
+    name: Build & Test (iOS Simulator)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download lexicon.sqlite.gz from latest release
+        run: |
+          curl -fsSL "https://github.com/${{ github.repository }}/releases/download/v1.0.0/lexicon.sqlite.gz" \
+            | gunzip > Lexicon/Resources/lexicon.sqlite
+          ls -lh Lexicon/Resources/lexicon.sqlite
+
+      - name: Select Xcode & pick available iPhone Simulator
+        id: sim
+        run: |
+          xcodebuild -version
+          SIM_NAME=$(xcrun simctl list devices available iPhone --json | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          for runtime in sorted(data.keys(), reverse=True):
+              if 'iOS' not in runtime: continue
+              for d in data[runtime]:
+                  if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                      print(d['name'])
+                      sys.exit(0)
+          ")
+          echo "name=$SIM_NAME" >> "$GITHUB_OUTPUT"
+          echo "Using Simulator: $SIM_NAME"
+
+      - name: Run LexiconTests
+        run: |
+          xcodebuild test \
+            -project Lexicon.xcodeproj \
+            -scheme Lexicon \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
+            CODE_SIGNING_ALLOWED=NO

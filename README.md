@@ -1,24 +1,73 @@
-# Lexicon — Offline English Dictionary for iOS
+<div align="center">
 
-Lexicon is a native Swift/SwiftUI English dictionary for iPhone built to work **100% offline** (including in Airplane Mode), with zero ads, zero tracking, zero accounts, and zero third-party Swift dependencies.
+<img src="docs/assets/icon.png" width="112" height="112" alt="Lexicon App Icon" />
+
+# Lexicon
+
+**A 100% offline, native English dictionary for iPhone.**
+
+Built with Swift 6, SwiftUI, and SQLite/FTS5 — zero ads, zero tracking, zero accounts, zero network dependencies.
+
+[![iOS 18.0+](https://img.shields.io/badge/iOS-18.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com/ios/)
+[![Swift 6](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2C4A6E?style=flat-square)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Kumar-Gaurav-1/lexicon-ios?style=flat-square&color=2C4A6E)](https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Kumar-Gaurav-1/lexicon-ios/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Kumar-Gaurav-1/lexicon-ios/actions)
+
+[Download Database](https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/latest) · [Architecture](ARCHITECTURE.md) · [Attributions](ATTRIBUTIONS.md) · [Contributing](CONTRIBUTING.md) · [Report a Bug](https://github.com/Kumar-Gaurav-1/lexicon-ios/issues/new?template=bug_report.yml)
+
+</div>
+
+---
+
+## Screenshots
+
+| Light Mode (iPhone 17 Pro) | Dark Mode (iPhone 17 Pro) | Compact (iPhone 16e) |
+| :---: | :---: | :---: |
+| <img src="docs/assets/home-light.png" width="260" alt="Lexicon Home Screen in Light Mode" /> | <img src="docs/assets/home-dark.png" width="260" alt="Lexicon Home Screen in Dark Mode" /> | <img src="docs/assets/home-compact.png" width="260" alt="Lexicon Home Screen on iPhone 16e" /> |
+
+---
+
+## Why Lexicon?
+
+Most dictionary apps wrap web views, track every search, or lock core features behind subscriptions. **Lexicon** ships the entire indexed dictionary directly inside the app bundle so it opens instantaneously — even in Airplane Mode.
+
+| Dataset Metric | Count | Verified Source |
+| --- | ---: | --- |
+| Headwords | `128,063` | Open English WordNet 2026 (`CC BY 4.0`) |
+| Definitions / Senses | `185,181` | Open English WordNet 2026 (`CC BY 4.0`) |
+| Words with Examples | `36,528` | Open English WordNet 2026 (`CC BY 4.0`) |
+| US IPA Transcriptions | `40,077` | `ipa-dict` / `cmudict-ipa` (`MIT`) & OEWN 2026 |
+| UK IPA Transcriptions | `11,752` | Open English WordNet 2026 (`CC BY 4.0`) |
+| Etymology Lineages | `24,776` | Etymological WordNet (`CC BY-SA 3.0`) |
+| Word of the Day Pool | `7,550` | Ranked with `FrequencyWords` (`CC BY-SA 4.0`) |
+
+> **Zero GPL data.** British English `en_UK.txt` from `ipa-dict` (GPL 3.0-derived) is intentionally excluded. Full licensing terms live in [ATTRIBUTIONS.md](ATTRIBUTIONS.md) and inside the app under **Settings → Data Sources & Licenses**.
+
+---
 
 ## Features
-- **128,063 real English headwords & 185,181 senses** from Open English WordNet 2026 (`CC BY 4.0`)
-- **40,077 US IPA & 11,752 UK IPA transcriptions** (`MIT` `cmudict-ipa` + OEWN 2026; GPL data excluded)
-- **24,776 etymology lineages** with multi-hop word origins (Etymological WordNet `CC BY-SA 3.0`)
-- **36,528 words with contextual example sentences**
-- **Sub-millisecond local search:** exact lookup, inflection resolution (`aardwolves` → `aardwolf`), B-tree prefix autocomplete, FTS5 trigram substring search, FTS5 definition search, and Damerau-Levenshtein + offline `UITextChecker` typo correction
-- **Personal vocabulary:** favourites, custom collections, personal notes, search & view history, and CSV / JSON / Plain Text export — persisted locally in SQLite
-- **4 distinct offline Learning Modes:**
-  - **Flashcards** — spaced repetition (SM-2) flip cards
-  - **Active Recall** — type the word from its definition with masked examples and progressive hints
-  - **Word → Meaning** — 4-option definition quiz
-  - **Meaning → Word** — 4-option word quiz
-- **Offline pronunciation:** Apple's on-device `AVSpeechSynthesizer` (filters out legacy robotic/novelty voices and prioritizes Neural / Enhanced / Compact voices), with voice picker, speed control (`Slow` / `Clear` / `Natural`), and preview button in Settings
-- **Word Discovery:** deterministic offline **Word of the Day** (7,550 curated words), **Random Word**, and 6 **Explore Vocabulary** topic collections
-- **Apple-native design:** Light & Dark Mode, toggleable New York serif headwords, Dynamic Type, VoiceOver accessibility, and haptic feedback
+
+- **Instant Local Search** — Exact lookup, inflection resolution (`aardwolves` → `aardwolf`), B-tree prefix autocomplete, FTS5 trigram substring matching, FTS5 definition search, and typo correction (Soundex + prefix bucket + offline `UITextChecker` + Damerau-Levenshtein).
+- **Rich Editorial Entries** — New York serif headwords (toggleable), US/UK IPA, parts of speech, numbered definitions, contextual examples, tappable synonyms/antonyms/related words, inflected forms, and multi-hop etymology lineages.
+- **Personal Vocabulary** — Favourites, custom collections with SF Symbol icons, personal notes, search & view history, and **CSV / JSON / Plain Text** export — persisted atomically on-device in SQLite.
+- **4 Distinct Offline Learning Modes**
+  - **Flashcards** — Spaced repetition (SM-2) flip cards with `Again / Hard / Good / Easy` intervals
+  - **Active Recall** — Type the word from its definition with masked example sentences and progressive hints
+  - **Word → Meaning** — 4-option multiple-choice definition quiz
+  - **Meaning → Word** — 4-option multiple-choice word quiz
+- **Offline Pronunciation** — Uses Apple's on-device `AVSpeechSynthesizer` with automatic **Neural → Enhanced → Compact** voice ranking (novelty and legacy robotic Eloquence voices are excluded), plus voice selection, speed control, and preview in Settings.
+- **Word Discovery** — Deterministic offline **Word of the Day**, **Random Word**, and 6 curated **Explore Vocabulary** categories.
+- **Accessibility & Design** — Light/Dark Mode, Dynamic Type, VoiceOver labels, haptic feedback, and a clean 5-tab native layout (`Home`, `Search`, `Favourites`, `Learn`, `Settings`).
+
+---
 
 ## Quick Start
+
+### Prerequisites
+- macOS with **Xcode 16+** (verified on Xcode 27.0 / Swift 6.4)
+- **iOS 18.0+** deployment target
+- Optional: [`xcodegen`](https://github.com/yonaskolb/XcodeGen) if adding or moving Swift source files
 
 ### 1. Clone the repository
 ```bash
@@ -26,52 +75,77 @@ git clone https://github.com/Kumar-Gaurav-1/lexicon-ios.git
 cd lexicon-ios
 ```
 
-### 2. Get the offline dictionary database (`lexicon.sqlite`)
-Because `lexicon.sqlite` is ~79 MB uncompressed, it is distributed via **GitHub Releases** rather than git history:
+### 2. Add the offline dictionary database
+Because `lexicon.sqlite` is ~79 MB uncompressed, it is distributed via GitHub Releases to keep git clones fast:
 
-- **Fastest (recommended):** Download `lexicon.sqlite.gz` from the [Latest Release](https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/latest), decompress it, and place it at `Lexicon/Resources/lexicon.sqlite`:
-  ```bash
-  gunzip -c lexicon.sqlite.gz > Lexicon/Resources/lexicon.sqlite
-  ```
-- **Or rebuild it from scratch** from the official open datasets:
-  ```bash
-  bash DataPipeline/download_sources.sh
-  python3 DataPipeline/build_lexicon_db.py
-  cp DataPipeline/lexicon.sqlite Lexicon/Resources/lexicon.sqlite
-  ```
+**Option A — Download prebuilt database (recommended, ~29 MB)**
+```bash
+curl -fsSL https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
+  | gunzip > Lexicon/Resources/lexicon.sqlite
+```
+
+**Option B — Rebuild reproducibly from open sources**
+```bash
+bash DataPipeline/download_sources.sh
+python3 DataPipeline/build_lexicon_db.py
+cp DataPipeline/lexicon.sqlite Lexicon/Resources/lexicon.sqlite
+```
 
 ### 3. Open & run in Xcode
 ```bash
 open Lexicon.xcodeproj
 ```
-- **Simulator:** Select an iPhone simulator (iOS 18.0+) and press **⌘R**.
+
+- **iOS Simulator:** Pick any iPhone simulator (iOS 18.0+) and press **⌘R**.
 - **Physical iPhone:**
-  1. In **Lexicon target → Signing & Capabilities**, enable **Automatically manage signing**, choose your **Team**, and set a unique **Bundle Identifier** (e.g. `com.<yourname>.lexicon`).
-  2. In **Build Settings**, set **Code Signing Allowed** to **Yes**.
-  3. Enable **Developer Mode** on your iPhone (**Settings → Privacy & Security → Developer Mode**), connect via USB, and press **⌘R**.
-  4. On first launch, trust your certificate in **Settings → General → VPN & Device Management**.
+  1. Select the **Lexicon** target → **Signing & Capabilities**.
+  2. Enable **Automatically manage signing**, choose your **Team**, and set a unique **Bundle Identifier** (e.g. `com.<yourname>.lexicon`).
+  3. Set **Build Settings → Code Signing Allowed** to **Yes**.
+  4. Enable **Developer Mode** on your iPhone (**Settings → Privacy & Security → Developer Mode**), connect via USB, and press **⌘R**.
+  5. Trust your certificate once under **Settings → General → VPN & Device Management**.
 
-> **Tip:** For the most natural offline pronunciation on a real iPhone, download Apple's **Enhanced** or **Premium** voices in **Settings → Accessibility → Read & Speak → Voices** — Lexicon automatically selects them.
+> **Better offline voice tip:** On your iPhone, download Apple's **Enhanced** or **Premium** voices in **Settings → Accessibility → Read & Speak → Voices** — Lexicon automatically uses them.
 
-### 4. Run tests
+### 4. Run unit tests
 ```bash
-xcodebuild -project Lexicon.xcodeproj -scheme Lexicon -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+xcodebuild -project Lexicon.xcodeproj -scheme Lexicon \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
 ```
 
-If you add or move Swift files, regenerate `Lexicon.xcodeproj` using [XcodeGen](https://github.com/yonaskolb/XcodeGen):
-```bash
-xcodegen generate
+---
+
+## Project Structure
+
+```text
+lexicon-ios/
+├── Lexicon/
+│   ├── App/              # @main entry point & 5-tab RootTabView
+│   ├── Models/           # Sendable domain models (Word, Vocabulary, Learning)
+│   ├── Services/         # SQLite engines, SM-2 scheduler, SpeechService, AppSettings
+│   ├── DesignSystem/     # Theme, typography, haptics, reusable HIG components
+│   ├── Features/         # Home, Search, Entry, Favourites, Learn, Settings
+│   └── Resources/        # Assets.xcassets, Info.plist, PrivacyInfo.xcprivacy, Licenses/
+├── LexiconTests/         # XCTest suite (DB integrity, search, typos, persistence, SM-2, speech)
+├── DataPipeline/         # download_sources.sh & build_lexicon_db.py (reproducible ETL)
+├── docs/assets/          # README screenshots & icon
+├── project.yml           # XcodeGen project specification
+├── ARCHITECTURE.md       # System design & SQLite schema
+├── ATTRIBUTIONS.md       # Full linguistic dataset credits & licenses
+├── CHANGELOG.md          # Release history
+├── CONTRIBUTING.md       # Contribution guidelines
+└── SECURITY.md           # Privacy guarantees & vulnerability reporting
 ```
 
-## Documentation
-- [ARCHITECTURE.md](ARCHITECTURE.md) — system architecture, SQLite schema, search pipeline, privacy design
-- [ATTRIBUTIONS.md](ATTRIBUTIONS.md) — dataset licenses, credits, and share-alike notice
+---
 
 ## Known Limitations
-- **Dictionary scope:** Based on Open English WordNet 2026 (`n`, `v`, `a`, `r`). Closed-class grammar words (e.g. `the`, `and`, `because`, `with`, `she`, `they`) and proper nouns are not included in the current dataset.
-- **Audio pronunciation:** Uses on-device `AVSpeechSynthesizer` rather than studio-recorded audio files.
-- **UK IPA & Etymology coverage:** UK IPA (`11,752` words) comes solely from OEWN 2026 because `ipa-dict`'s `en_UK.txt` is GPL 3.0-derived. Etymology lineages (`24,776` headwords) are included where Etymological WordNet provides them and omitted elsewhere.
+- **Closed-class words & proper nouns:** Built on Open English WordNet 2026 (`n`, `v`, `a`, `r`). Grammar function words (e.g. `the`, `and`, `because`, `with`, `she`, `they`) and proper names are not yet included.
+- **Audio recordings:** Spoken pronunciation uses on-device `AVSpeechSynthesizer` rather than bundled studio recordings (128k MP3 recordings would add ~1.2–2.5 GB).
+- **UK IPA & Etymology coverage:** UK IPA (`11,752` words) comes solely from OEWN 2026; etymology (`24,776` headwords) is shown wherever Etymological WordNet provides verified lineages and omitted elsewhere.
 
-## License
-- **Source code:** [MIT License](LICENSE)
-- **Linguistic data:** See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for the CC BY 4.0, Princeton WordNet, MIT, CC BY-SA 4.0, and CC BY-SA 3.0 terms covering the dictionary datasets.
+---
+
+## Privacy & License
+- **Privacy:** No `URLSession`, no `WKWebView`, no ads, no analytics, no accounts. See [PrivacyInfo.xcprivacy](Lexicon/Resources/PrivacyInfo.xcprivacy) and [SECURITY.md](SECURITY.md).
+- **Source Code:** [MIT License](LICENSE).
+- **Dictionary Data:** Retains original open licenses (`CC BY 4.0`, Princeton WordNet License, `MIT`, `CC BY-SA 4.0`, `CC BY-SA 3.0`) — see [ATTRIBUTIONS.md](ATTRIBUTIONS.md).

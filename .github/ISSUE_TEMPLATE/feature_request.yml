@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest a new capability or linguistic improvement for Lexicon
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What would you like to do that isn't possible or easy right now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you imagine this working while staying 100% offline.
+    validations:
+      required: true
+  - type: textarea
+    id: dataset
+    attributes:
+      label: Open dataset / license (if adding linguistic data)
+      description: Only redistributable, non-GPL datasets with clear attribution can be bundled.

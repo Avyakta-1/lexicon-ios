@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a crash, incorrect search result, or UI issue in Lexicon
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clearly describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Lexicon
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / Simulator & iOS Version
+      placeholder: e.g., iPhone 16 Pro / iOS 18.2
+    validations:
+      required: true
+  - type: input
+    id: word
+    attributes:
+      label: Affected word or query (if applicable)
+      placeholder: e.g., serendipity
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Environment
+      options:
+        - label: Reproduced with Airplane Mode enabled
