@@ -11,10 +11,10 @@ Built with Swift 6, SwiftUI, and SQLite/FTS5 — zero ads, zero tracking, zero a
 [![iOS 18.0+](https://img.shields.io/badge/iOS-18.0%2B-111827?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com/ios/)
 [![Swift 6](https://img.shields.io/badge/Swift-6.0-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2C4A6E?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Kumar-Gaurav-1/lexicon-ios?style=flat-square&color=2C4A6E)](https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/Kumar-Gaurav-1/lexicon-ios/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Kumar-Gaurav-1/lexicon-ios/actions)
+[![Release](https://img.shields.io/github/v/release/Avyakta-1/lexicon-ios?style=flat-square&color=2C4A6E)](https://github.com/Avyakta-1/lexicon-ios/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Avyakta-1/lexicon-ios/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Avyakta-1/lexicon-ios/actions)
 
-[Download Database](https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/latest) · [Architecture](ARCHITECTURE.md) · [Attributions](ATTRIBUTIONS.md) · [Contributing](CONTRIBUTING.md) · [Report a Bug](https://github.com/Kumar-Gaurav-1/lexicon-ios/issues/new?template=bug_report.yml)
+[Download Database](https://github.com/Avyakta-1/lexicon-ios/releases/latest) · [Architecture](ARCHITECTURE.md) · [Attributions](ATTRIBUTIONS.md) · [Contributing](CONTRIBUTING.md) · [Report a Bug](https://github.com/Avyakta-1/lexicon-ios/issues/new?template=bug_report.yml)
 
 </div>
 
@@ -89,7 +89,7 @@ Lexicon targets **iOS 18.0+** (iPhone only) and works on every iPhone that suppo
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Kumar-Gaurav-1/lexicon-ios.git
+git clone https://github.com/Avyakta-1/lexicon-ios.git
 cd lexicon-ios
 ```
 
@@ -98,7 +98,7 @@ Because `lexicon.sqlite` is ~79 MB uncompressed, it is distributed via GitHub Re
 
 **Option A — Download prebuilt database (recommended, ~29 MB)**
 ```bash
-curl -fsSL https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
+curl -fsSL https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
   | gunzip > Lexicon/Resources/lexicon.sqlite
 ```
 

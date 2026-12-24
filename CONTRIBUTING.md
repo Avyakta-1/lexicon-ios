@@ -11,7 +11,7 @@ Thank you for your interest in improving **Lexicon**! Contributions — bug fixe
    ```
 2. Download the offline dictionary database from the latest release (or rebuild it via `DataPipeline/`):
    ```bash
-   curl -fsSL https://github.com/Kumar-Gaurav-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
+   curl -fsSL https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
      | gunzip > Lexicon/Resources/lexicon.sqlite
    ```
 3. Open `Lexicon.xcodeproj` in Xcode 16+ (or run `xcodegen generate` after adding/moving files).
@@ -42,4 +42,4 @@ Please keep all pull requests aligned with Lexicon's core principles:
 
 ## Reporting Bugs & Requesting Features
 
-Please use the [GitHub Issue Templates](https://github.com/Kumar-Gaurav-1/lexicon-ios/issues/new/choose) and include your iOS version, Xcode version, and steps to reproduce.
+Please use the [GitHub Issue Templates](https://github.com/Avyakta-1/lexicon-ios/issues/new/choose) and include your iOS version, Xcode version, and steps to reproduce.
