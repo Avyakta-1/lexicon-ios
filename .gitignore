@@ -1,0 +1,36 @@
+# macOS & Xcode
+.DS_Store
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Large binary dictionary databases (attach to GitHub Releases or rebuild via DataPipeline/)
+Lexicon/Resources/lexicon.sqlite
+DataPipeline/lexicon.sqlite
+DataPipeline/lexicon.sqlite.gz
+DataPipeline/sources/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local agent / editor workspace files
+.agents/
+skills-lock.json
+.vscode/
+.swiftpm/

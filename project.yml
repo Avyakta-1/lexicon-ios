@@ -1,0 +1,80 @@
+name: Lexicon
+options:
+  bundleIdPrefix: com.lexicon.dictionary
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: "NO"
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  Lexicon:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lexicon
+        excludes:
+          - Resources/lexicon.sqlite
+          - Resources/Licenses
+          - Resources/Assets.xcassets
+          - Resources/Info.plist
+          - Resources/PrivacyInfo.xcprivacy
+      - path: Lexicon/Resources/Assets.xcassets
+        buildPhase: resources
+      - path: Lexicon/Resources/lexicon.sqlite
+        buildPhase: resources
+      - path: Lexicon/Resources/Licenses
+        type: folder
+        buildPhase: resources
+      - path: Lexicon/Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lexicon.dictionary
+        PRODUCT_NAME: Lexicon
+        INFOPLIST_FILE: Lexicon/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGNING_ALLOWED: "NO"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+        GENERATE_INFOPLIST_FILE: "NO"
+    dependencies:
+      - sdk: libsqlite3.tbd
+      - sdk: AVFoundation.framework
+      - sdk: UIKit.framework
+  LexiconTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LexiconTests
+    dependencies:
+      - target: Lexicon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lexicon.dictionary.tests
+        CODE_SIGNING_ALLOWED: "NO"
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Lexicon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Lexicon"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Lexicon:
+    build:
+      targets:
+        Lexicon: all
+        LexiconTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LexiconTests
+    archive:
+      config: Release
