@@ -22,9 +22,9 @@ Built with Swift 6, SwiftUI, and SQLite/FTS5 — zero ads, zero tracking, zero a
 
 ## Screenshots
 
-| Light Mode (iPhone 17 Pro) | Dark Mode (iPhone 17 Pro) | Compact (iPhone 16e) |
-| :---: | :---: | :---: |
-| <img src="docs/assets/home-light.png" width="260" alt="Lexicon Home Screen in Light Mode" /> | <img src="docs/assets/home-dark.png" width="260" alt="Lexicon Home Screen in Dark Mode" /> | <img src="docs/assets/home-compact.png" width="260" alt="Lexicon Home Screen on iPhone 16e" /> |
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| <img src="docs/assets/home-light.png" width="280" alt="Lexicon Home Screen in Light Mode" /> | <img src="docs/assets/home-dark.png" width="280" alt="Lexicon Home Screen in Dark Mode" /> |
 
 ---
 
@@ -59,6 +59,24 @@ Most dictionary apps wrap web views, track every search, or lock core features b
 - **Offline Pronunciation** — Uses Apple's on-device `AVSpeechSynthesizer` with automatic **Neural → Enhanced → Compact** voice ranking (novelty and legacy robotic Eloquence voices are excluded), plus voice selection, speed control, and preview in Settings.
 - **Word Discovery** — Deterministic offline **Word of the Day**, **Random Word**, and 6 curated **Explore Vocabulary** categories.
 - **Accessibility & Design** — Light/Dark Mode, Dynamic Type, VoiceOver labels, haptic feedback, and a clean 5-tab native layout (`Home`, `Search`, `Favourites`, `Learn`, `Settings`).
+
+---
+
+## Supported iPhone Models
+
+Lexicon targets **iOS 18.0+** (iPhone only) and works on every iPhone that supports iOS 18 or later:
+
+- **iPhone 17 series:** iPhone 17, iPhone Air, iPhone 17 Pro, iPhone 17 Pro Max
+- **iPhone 16 series:** iPhone 16e, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max
+- **iPhone 15 series:** iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max
+- **iPhone 14 series:** iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max
+- **iPhone 13 series:** iPhone 13 mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max
+- **iPhone 12 series:** iPhone 12 mini, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max
+- **iPhone 11 series:** iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max
+- **iPhone X series:** iPhone XR, iPhone XS, iPhone XS Max
+- **iPhone SE:** 2nd generation (2020), 3rd generation (2022)
+
+> **Storage:** ~85 MB app size (`~79 MB` offline dictionary database). No Apple Intelligence or specific chip required.
 
 ---
 
